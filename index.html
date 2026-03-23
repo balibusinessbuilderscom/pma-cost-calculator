@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT PMA Cost Calculator — Bali Business Builders</title>
+    <meta name="description" content="Free tool to estimate the costs of setting up a foreign-owned company (PT PMA) in Indonesia, including formation, timeline, and annual compliance.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/pcc-style.css">
+</head>
+<body>
+    <div class="pcc-wrap">
+        <div class="pcc-card pcc-intro">
+            <h1 class="pcc-card-title">PT PMA Cost Calculator</h1>
+            <p>Estimate the full cost of setting up a foreign-owned company in Indonesia — from formation through first-year compliance.</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="pcc-tabs">
+            <button class="pcc-tab active" data-tab="formation">Formation Costs</button>
+            <button class="pcc-tab" data-tab="timeline">Timeline</button>
+            <button class="pcc-tab" data-tab="compliance">Annual Costs</button>
+            <button class="pcc-tab" data-tab="packages">Packages</button>
+        </div>
+
+        <!-- Tab 1: Formation Costs -->
+        <div id="pcc-tab-formation" class="pcc-tab-content active">
+            <div class="pcc-card">
+                <h3 class="pcc-section-title">Business Sector</h3>
+                <div class="pcc-field">
+                    <label for="pcc-sector">Select your business sector</label>
+                    <select id="pcc-sector">
+                        <option value="general-trading">General Trading</option>
+                        <option value="restaurant">Restaurant / F&B</option>
+                        <option value="construction">Construction</option>
+                        <option value="it-software">IT / Software</option>
+                        <option value="tourism">Tourism / Hospitality</option>
+                        <option value="education">Education</option>
+                        <option value="consulting">Consulting / Professional Services</option>
+                        <option value="manufacturing">Manufacturing</option>
+                    </select>
+                </div>
+                <div class="pcc-field">
+                    <label><input type="checkbox" id="pcc-virtual-office"> Need virtual office address</label>
+                </div>
+            </div>
+            <div class="pcc-card">
+                <h3 class="pcc-section-title">Formation Cost Breakdown</h3>
+                <div class="pcc-table-wrap">
+                    <table class="pcc-table" id="pcc-cost-table">
+                        <thead><tr><th>Item</th><th>Cost (IDR)</th><th>Cost (USD)</th></tr></thead>
+                        <tbody></tbody>
+                        <tfoot>
+                            <tr class="pcc-total-row"><td>Total Estimated Cost</td><td id="pcc-total-idr">—</td><td id="pcc-total-usd">—</td></tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <p class="pcc-disclaimer">* Minimum paid-up capital is a regulatory requirement and must be deposited into the company bank account. It is not a fee — you retain access to these funds for business operations.</p>
+            </div>
+        </div>
+
+        <!-- Tab 2: Timeline -->
+        <div id="pcc-tab-timeline" class="pcc-tab-content">
+            <div class="pcc-card">
+                <h3 class="pcc-section-title">Formation Timeline</h3>
+                <p class="pcc-muted">Typical timeline for PT PMA registration. Duration varies by sector and completeness of documents.</p>
+                <div id="pcc-timeline" class="pcc-timeline"></div>
+                <div class="pcc-timeline-total">
+                    <span>Total Estimated Time:</span>
+                    <span id="pcc-timeline-total" class="pcc-accent">—</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Annual Compliance -->
+        <div id="pcc-tab-compliance" class="pcc-tab-content">
+            <div class="pcc-card">
+                <h3 class="pcc-section-title">Annual Compliance Costs</h3>
+                <div class="pcc-field">
+                    <label for="pcc-txn-volume">Monthly transaction volume</label>
+                    <select id="pcc-txn-volume">
+                        <option value="low">Low (< 50 transactions)</option>
+                        <option value="medium" selected>Medium (50-200 transactions)</option>
+                        <option value="high">High (200+ transactions)</option>
+                    </select>
+                </div>
+                <div class="pcc-field">
+                    <label><input type="checkbox" id="pcc-foreign-employee"> Hiring foreign employees</label>
+                </div>
+                <div class="pcc-field">
+                    <label><input type="checkbox" id="pcc-vo-renewal" checked> Virtual office renewal</label>
+                </div>
+            </div>
+            <div class="pcc-card">
+                <div class="pcc-table-wrap">
+                    <table class="pcc-table" id="pcc-compliance-table">
+                        <thead><tr><th>Item</th><th>Annual Cost (IDR)</th><th>Annual Cost (USD)</th></tr></thead>
+                        <tbody></tbody>
+                        <tfoot>
+                            <tr class="pcc-total-row"><td>Annual Recurring Cost</td><td id="pcc-annual-idr">—</td><td id="pcc-annual-usd">—</td></tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            <div class="pcc-card pcc-year1-summary">
+                <h3 class="pcc-section-title">Year 1 Total (Formation + Compliance)</h3>
+                <div class="pcc-year1-grid">
+                    <div class="pcc-year1-item">
+                        <span class="pcc-year1-label">Formation</span>
+                        <span class="pcc-year1-value" id="pcc-y1-formation">—</span>
+                    </div>
+                    <div class="pcc-year1-item">
+                        <span class="pcc-year1-label">+ Year 1 Compliance</span>
+                        <span class="pcc-year1-value" id="pcc-y1-compliance">—</span>
+                    </div>
+                    <div class="pcc-year1-item pcc-year1-total">
+                        <span class="pcc-year1-label">= Year 1 Total</span>
+                        <span class="pcc-year1-value pcc-accent" id="pcc-y1-total">—</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 4: Packages -->
+        <div id="pcc-tab-packages" class="pcc-tab-content">
+            <div class="pcc-card">
+                <h3 class="pcc-section-title">Service Package Comparison</h3>
+                <p class="pcc-muted">Compare DIY vs professional service packages for your PT PMA setup.</p>
+            </div>
+            <div class="pcc-pkg-grid">
+                <div class="pcc-card pcc-pkg-card">
+                    <h4 class="pcc-pkg-name">DIY</h4>
+                    <p class="pcc-pkg-desc">Government fees + notary only</p>
+                    <div class="pcc-pkg-price" id="pcc-pkg-diy">—</div>
+                    <ul class="pcc-pkg-features">
+                        <li class="pcc-included">Notarial deed of establishment</li>
+                        <li class="pcc-included">Ministry approval (AHU)</li>
+                        <li class="pcc-included">Tax registration (NPWP)</li>
+                        <li class="pcc-included">OSS / NIB registration</li>
+                        <li class="pcc-excluded">Accounting setup</li>
+                        <li class="pcc-excluded">Work permit assistance</li>
+                        <li class="pcc-excluded">Virtual office</li>
+                        <li class="pcc-excluded">Ongoing compliance</li>
+                    </ul>
+                </div>
+                <div class="pcc-card pcc-pkg-card">
+                    <h4 class="pcc-pkg-name">Basic Package</h4>
+                    <p class="pcc-pkg-desc">Formation + first year accounting</p>
+                    <div class="pcc-pkg-price" id="pcc-pkg-basic">—</div>
+                    <ul class="pcc-pkg-features">
+                        <li class="pcc-included">Notarial deed of establishment</li>
+                        <li class="pcc-included">Ministry approval (AHU)</li>
+                        <li class="pcc-included">Tax registration (NPWP)</li>
+                        <li class="pcc-included">OSS / NIB registration</li>
+                        <li class="pcc-included">12 months accounting</li>
+                        <li class="pcc-included">Annual tax filing</li>
+                        <li class="pcc-excluded">Work permit assistance</li>
+                        <li class="pcc-excluded">Virtual office</li>
+                    </ul>
+                </div>
+                <div class="pcc-card pcc-pkg-card pcc-pkg-popular">
+                    <div class="pcc-pkg-badge">Most Popular</div>
+                    <h4 class="pcc-pkg-name">Full Service</h4>
+                    <p class="pcc-pkg-desc">Everything handled for you</p>
+                    <div class="pcc-pkg-price" id="pcc-pkg-full">—</div>
+                    <ul class="pcc-pkg-features">
+                        <li class="pcc-included">Notarial deed of establishment</li>
+                        <li class="pcc-included">Ministry approval (AHU)</li>
+                        <li class="pcc-included">Tax registration (NPWP)</li>
+                        <li class="pcc-included">OSS / NIB registration</li>
+                        <li class="pcc-included">12 months accounting</li>
+                        <li class="pcc-included">Annual tax filing</li>
+                        <li class="pcc-included">Work permit (1 person)</li>
+                        <li class="pcc-included">Virtual office (1 year)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="pcc-card pcc-cta-card">
+            <p>Ready to set up your company in Bali? Our team handles everything.</p>
+            <div class="pcc-cta-buttons">
+                <a href="https://balibusinessbuilders.com/contact-us/" class="pcc-btn" target="_blank" rel="noopener">Get Free Consultation</a>
+                <a href="https://w.app/balibusinessbuilder" class="pcc-btn pcc-btn-outline" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            </div>
+            <p class="pcc-powered">Powered by <a href="https://balibusinessbuilders.com" target="_blank" rel="noopener">Bali Business Builders</a></p>
+        </div>
+    </div>
+    <script src="assets/js/pcc-app.js"></script>
+</body>
+</html>

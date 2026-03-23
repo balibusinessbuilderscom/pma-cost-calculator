@@ -1,0 +1,330 @@
+/* PT PMA Cost Calculator — Scoped Styles */
+.pcc-wrap {
+    --pcc-bg: #f5f0eb;
+    --pcc-card: #ffffff;
+    --pcc-text: #2c1810;
+    --pcc-muted: #6b5b50;
+    --pcc-dim: #9a8a7e;
+    --pcc-accent: #5b7f6e;
+    --pcc-accent-dark: #4a6b5c;
+    --pcc-accent-glow: rgba(91, 127, 110, 0.1);
+    --pcc-green: #5b8a5e;
+    --pcc-amber: #c08b3e;
+    --pcc-red: #b85450;
+    --pcc-border: #e0d6cc;
+    --pcc-radius: 12px;
+    --pcc-radius-sm: 8px;
+
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--pcc-text);
+    line-height: 1.6;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    background: var(--pcc-bg);
+    min-height: 100vh;
+}
+
+.pcc-wrap *, .pcc-wrap *::before, .pcc-wrap *::after { box-sizing: border-box; }
+body { margin: 0; background: #f5f0eb; }
+
+/* Cards */
+.pcc-card {
+    background: var(--pcc-card);
+    border: 1px solid var(--pcc-border);
+    border-radius: var(--pcc-radius);
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+.pcc-card-title { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+.pcc-intro p { font-size: 14px; color: var(--pcc-muted); margin: 0; }
+
+.pcc-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--pcc-accent);
+    margin: 0 0 16px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--pcc-border);
+}
+
+.pcc-muted { color: var(--pcc-muted); font-size: 13px; }
+.pcc-accent { color: var(--pcc-accent); }
+
+/* Tabs */
+.pcc-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    background: var(--pcc-card);
+    border: 1px solid var(--pcc-border);
+    border-radius: var(--pcc-radius);
+    padding: 4px;
+}
+
+.pcc-tab {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pcc-muted);
+    cursor: pointer;
+    border-radius: var(--pcc-radius-sm);
+    transition: all 0.2s;
+}
+
+.pcc-tab:hover { color: var(--pcc-text); background: var(--pcc-accent-glow); }
+.pcc-tab.active { background: var(--pcc-accent); color: #fff; }
+
+.pcc-tab-content { display: none; }
+.pcc-tab-content.active { display: block; }
+
+/* Fields */
+.pcc-field { margin-bottom: 16px; }
+.pcc-field label {
+    display: block;
+    font-size: 13px;
+    color: var(--pcc-muted);
+    margin-bottom: 4px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.pcc-field select {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 12px;
+    border: 1px solid var(--pcc-border);
+    border-radius: var(--pcc-radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--pcc-text);
+    background: #fff;
+}
+
+.pcc-field select:focus {
+    outline: none;
+    border-color: var(--pcc-accent);
+    box-shadow: 0 0 0 3px var(--pcc-accent-glow);
+}
+
+.pcc-field input[type="checkbox"] {
+    accent-color: var(--pcc-accent);
+    margin-right: 8px;
+}
+
+/* Tables */
+.pcc-table-wrap { overflow-x: auto; }
+
+.pcc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.pcc-table th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--pcc-muted);
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--pcc-border);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.pcc-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--pcc-border);
+}
+
+.pcc-table tr:last-child td { border-bottom: none; }
+
+.pcc-total-row td {
+    font-weight: 700;
+    color: var(--pcc-accent);
+    border-top: 2px solid var(--pcc-border);
+    font-size: 14px;
+}
+
+.pcc-disclaimer {
+    font-size: 12px;
+    color: var(--pcc-dim);
+    margin: 12px 0 0;
+    font-style: italic;
+}
+
+/* Timeline */
+.pcc-timeline { padding: 16px 0; }
+
+.pcc-timeline-step {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    position: relative;
+    padding-left: 40px;
+}
+
+.pcc-timeline-step::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 28px;
+    bottom: -16px;
+    width: 2px;
+    background: var(--pcc-border);
+}
+
+.pcc-timeline-step:last-child::before { display: none; }
+
+.pcc-timeline-dot {
+    position: absolute;
+    left: 6px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--pcc-accent);
+    border: 3px solid var(--pcc-card);
+    box-shadow: 0 0 0 2px var(--pcc-accent);
+}
+
+.pcc-timeline-content { flex: 1; }
+.pcc-timeline-name { font-weight: 600; font-size: 14px; }
+.pcc-timeline-duration {
+    font-size: 13px;
+    color: var(--pcc-accent);
+    font-weight: 600;
+    margin-left: 8px;
+}
+.pcc-timeline-desc { font-size: 12px; color: var(--pcc-muted); margin: 2px 0 0; }
+
+.pcc-timeline-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--pcc-accent-glow);
+    border-radius: var(--pcc-radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Year 1 Summary */
+.pcc-year1-grid { text-align: center; }
+
+.pcc-year1-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--pcc-border);
+}
+
+.pcc-year1-item:last-child { border-bottom: none; }
+.pcc-year1-label { font-size: 14px; color: var(--pcc-muted); }
+.pcc-year1-value { font-size: 14px; font-weight: 600; }
+.pcc-year1-total .pcc-year1-value { font-size: 18px; }
+.pcc-year1-total .pcc-year1-label { font-size: 14px; font-weight: 600; color: var(--pcc-text); }
+
+/* Packages */
+.pcc-pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.pcc-pkg-card { text-align: center; position: relative; }
+
+.pcc-pkg-popular {
+    border: 2px solid var(--pcc-accent);
+    transform: scale(1.02);
+}
+
+.pcc-pkg-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--pcc-accent);
+    color: #fff;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.pcc-pkg-name { font-size: 18px; font-weight: 700; margin: 8px 0 4px; }
+.pcc-pkg-desc { font-size: 13px; color: var(--pcc-muted); margin: 0 0 12px; }
+
+.pcc-pkg-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--pcc-accent);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--pcc-border);
+}
+
+.pcc-pkg-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+.pcc-pkg-features li {
+    padding: 6px 0 6px 24px;
+    font-size: 13px;
+    position: relative;
+}
+
+.pcc-pkg-features li::before {
+    position: absolute;
+    left: 0;
+    font-size: 14px;
+}
+
+.pcc-included::before { content: '✓'; color: var(--pcc-green); font-weight: 700; }
+.pcc-excluded::before { content: '—'; color: var(--pcc-dim); }
+.pcc-excluded { color: var(--pcc-dim); }
+
+/* CTA */
+.pcc-cta-card { text-align: center; }
+.pcc-cta-card p { margin: 0 0 16px; }
+.pcc-cta-buttons { display: flex; justify-content: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+
+.pcc-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--pcc-accent);
+    color: #fff;
+    text-decoration: none;
+    border-radius: var(--pcc-radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    border: 2px solid var(--pcc-accent);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.pcc-btn:hover { background: var(--pcc-accent-dark); border-color: var(--pcc-accent-dark); }
+.pcc-btn-outline { background: transparent; color: var(--pcc-accent); }
+.pcc-btn-outline:hover { background: var(--pcc-accent); color: #fff; }
+
+.pcc-powered { font-size: 12px; color: var(--pcc-dim); margin: 0; }
+.pcc-powered a { color: var(--pcc-accent); text-decoration: none; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .pcc-tabs { flex-direction: column; }
+    .pcc-pkg-grid { grid-template-columns: 1fr; }
+    .pcc-pkg-popular { transform: none; }
+    .pcc-field select { max-width: 100%; }
+}
