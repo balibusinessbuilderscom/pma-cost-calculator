@@ -2,7 +2,7 @@
 
 A free tool for estimating the costs of setting up a foreign-owned company (PT PMA) in Indonesia.
 
-Built by [Bali Business Builders](https://balibusinessbuilders.com) — your trusted partner for business setup and visa services in Bali.
+Built by [Bali Business Builders](https://balibusinessbuilders.com/pt-pma-formation-bali/) — your trusted partner for business setup and visa services in Bali.
 
 ## Features
 
